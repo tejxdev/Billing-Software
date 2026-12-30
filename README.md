@@ -16,7 +16,7 @@
 3. Neon (ya kisi PostgreSQL provider) par database banayein aur uska connection string copy karein.
 4. Vercel project ke **Settings > Environment Variables** me `DATABASE_URL` naam se connection string add karein. Is value ko secret rakhein; Production environment select karein.
 5. Vercel me `BILLING_USERNAME`, `BILLING_PASSWORD` aur `SECRET_KEY` environment variables bhi set karein. `SECRET_KEY` banane ke liye local terminal me `python -c "import secrets; print(secrets.token_urlsafe(32))"` chalayein. Password aur secret ko kisi ke saath share na karein.
-6. Framework Preset **Other** rehne dein aur **Deploy** par click karein. `vercel.json` requests ko Flask app tak route karta hai; tables pehli baar app chalne par ban jayengi.
+6. Framework Preset ko **Flask** rakhein (ya Vercel ko Flask auto-detect karne dein), phir **Deploy** karein. Vercel root `app.py` ko Flask entrypoint ke roop me use karega; tables pehli request par ban jayengi.
 
 Vercel par `DATABASE_URL`, login credentials aur stable `SECRET_KEY` zaroori hain. Bills managed PostgreSQL me save honge aur login karne wale users ke beech share rahenge. Local development me app SQLite (`billing.db`) use karta rahega. Local SQLite ke purane bills PostgreSQL me apne aap copy nahi honge.
 
