@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Billing</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="login-main">
+  <section class="login-card">
+    <h1>Billing Login</h1>
+    <form method="post" action="/login">
+      <label>Username <input name="username" autocomplete="username" required autofocus></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      {% if error %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">Login</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

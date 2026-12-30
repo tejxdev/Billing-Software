@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ shop }} - Billing</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>{{ shop }}</h1>
+  <div>
+    <button id="newBill">New Bill</button>
+    {% if session.get("authenticated") %}
+    <form method="post" action="/logout" style="display:inline">
+      <button class="plain" type="submit">Logout</button>
+    </form>
+    {% endif %}
+  </div>
+</header>
+<main>
+  <section>
+    <form id="itemForm">
+      <label>Product Name <input id="name" required autofocus></label>
+      <label>Quantity <input id="qty" type="number" min="1" step="1" value="1" required></label>
+      <label>Price (₹) <input id="price" type="number" min="0" step="0.01" required></label>
+      <button>Add item</button>
+    </form>
+    <h2>Purane bills</h2>
+    <table><tbody id="history"></tbody></table>
+  </section>
+
+  <section>
+    <div id="receipt">
+      <div class="center">
+        <strong>{{ shop }}</strong><br>{{ address }}{% if phone %}<br>Ph: {{ phone }}{% endif %}
+      </div>
+      <p id="meta">Naya bill</p>
+      <table>
+        <thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amt</th><th class="no-print"></th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+      <div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+      <div class="row"><span>Discount</span><span id="discountShow"></span></div>
+      <div class="row total"><span>Total Amount</span><span id="total"></span></div>
+      <div class="row"><span>Payment</span><span id="payShow"></span></div>
+      <p class="center">Dhanyavaad! Phir aaiye.</p>
+    </div>
+    <div class="controls">
+      <label>Discount (₹) <input id="discount" type="number" min="0" step="0.01" placeholder="0"></label>
+      <label>Payment Mode
+        <select id="payment"><option>Cash</option><option>UPI</option><option>Card</option></select>
+      </label>
+      <button id="print">Print Bill</button>
+      <button id="clear" class="plain">Clear Bill</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>
